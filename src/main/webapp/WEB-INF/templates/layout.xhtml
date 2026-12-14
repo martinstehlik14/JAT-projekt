@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<!-- Společná šablona všech stránek (hlavička, menu, patička).
+     Stránky ji používají přes <ui:composition template="..."> a vyplní bloky ui:define.
+     Leží ve WEB-INF, aby nešla otevřít přímo z prohlížeče. -->
+<html lang="cs"
+      xmlns:h="jakarta.faces.html"
+      xmlns:ui="jakarta.faces.facelets">
+<h:head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title><ui:insert name="title">Knihovna</ui:insert> | Knihovna</title>
+    <h:outputStylesheet name="css/style.css"/>
+</h:head>
+<h:body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <h:link outcome="/index" value="📚 Knihovna" styleClass="brand"/>
+            <nav class="nav">
+                <h:link outcome="/index" value="Katalog"/>
+                <h:link outcome="/admin/index" value="Administrace"
+                        rendered="#{prihlasenyUzivatel.prihlasen}"/>
+                <h:link outcome="/login" value="Přihlásit se" styleClass="btn btn-primary"
+                        rendered="#{not prihlasenyUzivatel.prihlasen}"/>
+                <h:form styleClass="nav-user" rendered="#{prihlasenyUzivatel.prihlasen}">
+                    <span class="muted">#{prihlasenyUzivatel.username}</span>
+                    <h:commandButton value="Odhlásit" action="#{loginBean.logout}"
+                                     styleClass="btn btn-secondary"/>
+                </h:form>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <h:messages globalOnly="true" styleClass="messages"
+                    infoClass="msg msg-info" errorClass="msg msg-error"/>
+        <ui:insert name="content"/>
+    </main>
+
+    <footer class="footer">Knihovna · JAT projekt · VŠB-TUO</footer>
+</h:body>
+</html>

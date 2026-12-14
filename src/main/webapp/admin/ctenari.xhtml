@@ -1,0 +1,68 @@
+<ui:composition template="/WEB-INF/templates/layout.xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets">
+
+    <ui:define name="title">Čtenáři</ui:define>
+
+    <ui:define name="content">
+        <ui:include src="/WEB-INF/templates/admin-menu.xhtml"/>
+
+        <section class="card">
+            <h1>Čtenáři</h1>
+            <h:form id="tabulka">
+                <h:dataTable value="#{ctenarBean.seznam}" var="c" styleClass="table"
+                             rendered="#{not empty ctenarBean.seznam}">
+                    <h:column>
+                        <f:facet name="header">Jméno</f:facet>
+                        #{c.jmeno} #{c.prijmeni}
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">E-mail</f:facet>
+                        #{c.email}
+                    </h:column>
+                    <h:column>
+                        <div class="akce">
+                            <h:commandButton value="Upravit" action="#{ctenarBean.upravit(c)}"
+                                             styleClass="btn btn-small btn-secondary"/>
+                            <h:commandButton value="Smazat" action="#{ctenarBean.smazat(c)}"
+                                             onclick="return confirm('Opravdu smazat?');"
+                                             styleClass="btn btn-small btn-danger"/>
+                        </div>
+                    </h:column>
+                </h:dataTable>
+                <h:outputText value="Zatím žádní čtenáři." styleClass="empty"
+                              rendered="#{empty ctenarBean.seznam}"/>
+            </h:form>
+        </section>
+
+        <section class="card">
+            <h2>#{ctenarBean.vybrany.id == null ? 'Nový čtenář' : 'Upravit čtenáře'}</h2>
+            <h:form id="formular" styleClass="form">
+                <div class="form-grid">
+                    <div class="field">
+                        <h:outputLabel for="jmeno" value="Jméno"/>
+                        <h:inputText id="jmeno" value="#{ctenarBean.vybrany.jmeno}"
+                                     required="true" requiredMessage="Zadejte jméno."/>
+                        <h:message for="jmeno" styleClass="field-error"/>
+                    </div>
+                    <div class="field">
+                        <h:outputLabel for="prijmeni" value="Příjmení"/>
+                        <h:inputText id="prijmeni" value="#{ctenarBean.vybrany.prijmeni}"
+                                     required="true" requiredMessage="Zadejte příjmení."/>
+                        <h:message for="prijmeni" styleClass="field-error"/>
+                    </div>
+                    <div class="field">
+                        <h:outputLabel for="email" value="E-mail"/>
+                        <h:inputText id="email" type="email" value="#{ctenarBean.vybrany.email}"/>
+                        <h:message for="email" styleClass="field-error"/>
+                    </div>
+                </div>
+                <div class="actions">
+                    <h:commandButton value="Uložit" action="#{ctenarBean.ulozit}" styleClass="btn btn-primary"/>
+                    <h:button value="Zrušit" outcome="/admin/ctenari" styleClass="btn btn-secondary"/>
+                </div>
+            </h:form>
+        </section>
+    </ui:define>
+</ui:composition>

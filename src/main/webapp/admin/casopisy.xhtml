@@ -1,0 +1,79 @@
+<ui:composition template="/WEB-INF/templates/layout.xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets">
+
+    <ui:define name="title">Časopisy</ui:define>
+
+    <ui:define name="content">
+        <ui:include src="/WEB-INF/templates/admin-menu.xhtml"/>
+
+        <section class="card">
+            <h1>Časopisy</h1>
+            <h:form id="tabulka">
+                <h:dataTable value="#{casopisBean.seznam}" var="c" styleClass="table"
+                             rendered="#{not empty casopisBean.seznam}">
+                    <h:column>
+                        <f:facet name="header">Název</f:facet>
+                        #{c.nazev}
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">Číslo / ročník</f:facet>
+                        #{c.cislo} / #{c.rocnik}
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">Rok</f:facet>
+                        #{c.rokVydani}
+                    </h:column>
+                    <h:column>
+                        <div class="akce">
+                            <h:commandButton value="Upravit" action="#{casopisBean.upravit(c)}"
+                                             styleClass="btn btn-small btn-secondary"/>
+                            <h:commandButton value="Smazat" action="#{casopisBean.smazat(c)}"
+                                             onclick="return confirm('Opravdu smazat?');"
+                                             styleClass="btn btn-small btn-danger"/>
+                        </div>
+                    </h:column>
+                </h:dataTable>
+                <h:outputText value="Zatím žádné časopisy." styleClass="empty"
+                              rendered="#{empty casopisBean.seznam}"/>
+            </h:form>
+        </section>
+
+        <section class="card">
+            <h2>#{casopisBean.vybrany.id == null ? 'Nový časopis' : 'Upravit časopis'}</h2>
+            <h:form id="formular" styleClass="form">
+                <div class="form-grid">
+                    <div class="field">
+                        <h:outputLabel for="nazev" value="Název"/>
+                        <h:inputText id="nazev" value="#{casopisBean.vybrany.nazev}"
+                                     required="true" requiredMessage="Zadejte název."/>
+                        <h:message for="nazev" styleClass="field-error"/>
+                    </div>
+                    <div class="field">
+                        <h:outputLabel for="rok" value="Rok vydání"/>
+                        <h:inputText id="rok" value="#{casopisBean.vybrany.rokVydani}"
+                                     converterMessage="Rok musí být číslo."/>
+                        <h:message for="rok" styleClass="field-error"/>
+                    </div>
+                    <div class="field">
+                        <h:outputLabel for="cislo" value="Číslo"/>
+                        <h:inputText id="cislo" value="#{casopisBean.vybrany.cislo}"
+                                     converterMessage="Číslo musí být číslo."/>
+                        <h:message for="cislo" styleClass="field-error"/>
+                    </div>
+                    <div class="field">
+                        <h:outputLabel for="rocnik" value="Ročník"/>
+                        <h:inputText id="rocnik" value="#{casopisBean.vybrany.rocnik}"
+                                     converterMessage="Ročník musí být číslo."/>
+                        <h:message for="rocnik" styleClass="field-error"/>
+                    </div>
+                </div>
+                <div class="actions">
+                    <h:commandButton value="Uložit" action="#{casopisBean.ulozit}" styleClass="btn btn-primary"/>
+                    <h:button value="Zrušit" outcome="/admin/casopisy" styleClass="btn btn-secondary"/>
+                </div>
+            </h:form>
+        </section>
+    </ui:define>
+</ui:composition>

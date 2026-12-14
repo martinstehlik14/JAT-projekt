@@ -1,0 +1,84 @@
+<ui:composition template="/WEB-INF/templates/layout.xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets">
+
+    <ui:define name="title">Exempláře</ui:define>
+
+    <ui:define name="content">
+        <ui:include src="/WEB-INF/templates/admin-menu.xhtml"/>
+
+        <section class="card">
+            <h1>Exempláře</h1>
+            <h:form id="tabulka">
+                <h:dataTable value="#{exemplarBean.seznam}" var="e" styleClass="table"
+                             rendered="#{not empty exemplarBean.seznam}">
+                    <h:column>
+                        <f:facet name="header">Inv. číslo</f:facet>
+                        <strong>#{e.inventarniCislo}</strong>
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">Titul</f:facet>
+                        #{e.titul} <span class="badge badge-info">#{e.titul.typ}</span>
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">Umístění</f:facet>
+                        #{e.umisteni}
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">Stav</f:facet>
+                        <span class="badge #{e.pujceny ? 'badge-warn' : 'badge-ok'}">
+                            #{e.pujceny ? 'Půjčený' : 'Volný'}
+                        </span>
+                    </h:column>
+                    <h:column>
+                        <div class="akce">
+                            <h:commandButton value="Upravit" action="#{exemplarBean.upravit(e)}"
+                                             styleClass="btn btn-small btn-secondary"/>
+                            <h:commandButton value="Smazat" action="#{exemplarBean.smazat(e)}"
+                                             onclick="return confirm('Opravdu smazat?');"
+                                             styleClass="btn btn-small btn-danger"/>
+                        </div>
+                    </h:column>
+                </h:dataTable>
+                <h:outputText value="Zatím žádné exempláře." styleClass="empty"
+                              rendered="#{empty exemplarBean.seznam}"/>
+            </h:form>
+        </section>
+
+        <section class="card">
+            <h2>#{exemplarBean.vybrany.id == null ? 'Nový exemplář' : 'Upravit exemplář'}</h2>
+            <h:form id="formular" styleClass="form">
+                <div class="form-grid">
+                    <div class="field">
+                        <!-- COMBOBOX nad abstraktním typem Titul: nabídne knihy i časopisy
+                             (polymorfní dotaz). Převod dělá TitulConverter. -->
+                        <h:outputLabel for="titul" value="Titul"/>
+                        <h:selectOneMenu id="titul" value="#{exemplarBean.vybrany.titul}"
+                                         required="true" requiredMessage="Vyberte titul.">
+                            <f:selectItem itemLabel="-- vyberte titul --" noSelectionOption="true"/>
+                            <f:selectItems value="#{exemplarBean.tituly}" var="t"
+                                           itemLabel="#{t} (#{t.typ})" itemValue="#{t}"/>
+                        </h:selectOneMenu>
+                        <h:message for="titul" styleClass="field-error"/>
+                    </div>
+                    <div class="field">
+                        <h:outputLabel for="inv" value="Inventární číslo"/>
+                        <h:inputText id="inv" value="#{exemplarBean.vybrany.inventarniCislo}"
+                                     required="true" requiredMessage="Zadejte inventární číslo."/>
+                        <h:message for="inv" styleClass="field-error"/>
+                    </div>
+                    <div class="field">
+                        <h:outputLabel for="umisteni" value="Umístění"/>
+                        <h:inputText id="umisteni" value="#{exemplarBean.vybrany.umisteni}"/>
+                        <h:message for="umisteni" styleClass="field-error"/>
+                    </div>
+                </div>
+                <div class="actions">
+                    <h:commandButton value="Uložit" action="#{exemplarBean.ulozit}" styleClass="btn btn-primary"/>
+                    <h:button value="Zrušit" outcome="/admin/exemplare" styleClass="btn btn-secondary"/>
+                </div>
+            </h:form>
+        </section>
+    </ui:define>
+</ui:composition>

@@ -1,0 +1,28 @@
+<ui:composition template="/WEB-INF/templates/layout.xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets">
+
+    <ui:define name="title">Přihlášení</ui:define>
+
+    <ui:define name="content">
+        <section class="card card-narrow">
+            <h1>Přihlášení</h1>
+            <h:form id="loginForm" styleClass="form">
+                <div class="field">
+                    <h:outputLabel for="username" value="Uživatelské jméno"/>
+                    <h:inputText id="username" value="#{loginBean.username}"
+                                 required="true" requiredMessage="Zadejte jméno."/>
+                    <h:message for="username" styleClass="field-error"/>
+                </div>
+                <div class="field">
+                    <h:outputLabel for="password" value="Heslo"/>
+                    <h:inputSecret id="password" value="#{loginBean.password}"
+                                   required="true" requiredMessage="Zadejte heslo."/>
+                    <h:message for="password" styleClass="field-error"/>
+                </div>
+                <h:commandButton value="Přihlásit" action="#{loginBean.login}"
+                                 styleClass="btn btn-primary"/>
+            </h:form>
+        </section>
+    </ui:define>
+</ui:composition>

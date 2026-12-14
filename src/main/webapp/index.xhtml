@@ -1,0 +1,47 @@
+<!-- VEŘEJNÁ ČÁST: katalog titulů, vidí ho každý bez přihlášení. -->
+<ui:composition template="/WEB-INF/templates/layout.xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets">
+
+    <ui:define name="title">Katalog</ui:define>
+
+    <ui:define name="content">
+        <section class="card">
+            <h1>Katalog knihovny</h1>
+            <p class="muted">Přehled knih a časopisů a počet volných exemplářů k vypůjčení.</p>
+
+            <!-- Polymorfní seznam: katalogBean.tituly obsahuje knihy i časopisy.
+                 t.typ a t.popis volají metodu konkrétního potomka. -->
+            <h:dataTable value="#{katalogBean.tituly}" var="t" styleClass="table"
+                         rendered="#{not empty katalogBean.tituly}">
+                <h:column>
+                    <f:facet name="header">Název</f:facet>
+                    <strong>#{t.nazev}</strong>
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Typ</f:facet>
+                    <span class="badge badge-info">#{t.typ}</span>
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Podrobnosti</f:facet>
+                    #{t.popis}
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Rok</f:facet>
+                    #{t.rokVydani}
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Volné</f:facet>
+                    <span class="badge #{katalogBean.pocetDostupnych(t) gt 0 ? 'badge-ok' : 'badge-warn'}">
+                        #{katalogBean.pocetDostupnych(t)}
+                    </span>
+                </h:column>
+            </h:dataTable>
+
+            <p class="empty">
+                <h:outputText value="Katalog je zatím prázdný." rendered="#{empty katalogBean.tituly}"/>
+            </p>
+        </section>
+    </ui:define>
+</ui:composition>

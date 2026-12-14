@@ -1,0 +1,52 @@
+<!-- NEVEŘEJNÁ ČÁST: rozcestník administrace. Vše pod /admin/ hlídá AuthFilter. -->
+<ui:composition template="/WEB-INF/templates/layout.xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets">
+
+    <ui:define name="title">Administrace</ui:define>
+
+    <ui:define name="content">
+        <ui:include src="/WEB-INF/templates/admin-menu.xhtml"/>
+
+        <section class="card">
+            <h1>Administrace</h1>
+            <p class="muted">Přihlášen jako <strong>#{prihlasenyUzivatel.username}</strong>.</p>
+
+            <div class="tiles">
+                <h:link outcome="/admin/vypujcky" styleClass="tile">
+                    <strong>Výpůjčky</strong><span>Půjčit a vrátit exemplář</span>
+                </h:link>
+                <h:link outcome="/admin/knihy" styleClass="tile">
+                    <strong>Knihy</strong><span>Tituly s autorem a ISBN</span>
+                </h:link>
+                <h:link outcome="/admin/casopisy" styleClass="tile">
+                    <strong>Časopisy</strong><span>Tituly s číslem a ročníkem</span>
+                </h:link>
+                <h:link outcome="/admin/exemplare" styleClass="tile">
+                    <strong>Exempláře</strong><span>Fyzické kusy titulů</span>
+                </h:link>
+                <h:link outcome="/admin/autori" styleClass="tile">
+                    <strong>Autoři</strong><span>Autoři knih</span>
+                </h:link>
+                <h:link outcome="/admin/ctenari" styleClass="tile">
+                    <strong>Čtenáři</strong><span>Kdo si může půjčovat</span>
+                </h:link>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Uživatelé systému</h2>
+            <h:dataTable value="#{uzivatelBean.uzivatele}" var="u" styleClass="table">
+                <h:column>
+                    <f:facet name="header">ID</f:facet>
+                    #{u.id}
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Uživatelské jméno</f:facet>
+                    #{u.username}
+                </h:column>
+            </h:dataTable>
+        </section>
+    </ui:define>
+</ui:composition>

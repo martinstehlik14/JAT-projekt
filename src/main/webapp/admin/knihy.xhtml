@@ -1,0 +1,98 @@
+<ui:composition template="/WEB-INF/templates/layout.xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets">
+
+    <ui:define name="title">Knihy</ui:define>
+
+    <ui:define name="content">
+        <ui:include src="/WEB-INF/templates/admin-menu.xhtml"/>
+
+        <section class="card">
+            <h1>Knihy</h1>
+            <h:form id="tabulka">
+                <h:dataTable value="#{knihaBean.seznam}" var="k" styleClass="table"
+                             rendered="#{not empty knihaBean.seznam}">
+                    <h:column>
+                        <f:facet name="header">Název</f:facet>
+                        #{k.nazev}
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">Autor</f:facet>
+                        #{k.autor}
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">Rok</f:facet>
+                        #{k.rokVydani}
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">ISBN</f:facet>
+                        #{k.isbn}
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">Stran</f:facet>
+                        #{k.pocetStran}
+                    </h:column>
+                    <h:column>
+                        <div class="akce">
+                            <h:commandButton value="Upravit" action="#{knihaBean.upravit(k)}"
+                                             styleClass="btn btn-small btn-secondary"/>
+                            <h:commandButton value="Smazat" action="#{knihaBean.smazat(k)}"
+                                             onclick="return confirm('Opravdu smazat?');"
+                                             styleClass="btn btn-small btn-danger"/>
+                        </div>
+                    </h:column>
+                </h:dataTable>
+                <h:outputText value="Zatím žádné knihy." styleClass="empty"
+                              rendered="#{empty knihaBean.seznam}"/>
+            </h:form>
+        </section>
+
+        <section class="card">
+            <h2>#{knihaBean.vybrany.id == null ? 'Nová kniha' : 'Upravit knihu'}</h2>
+            <h:form id="formular" styleClass="form">
+                <div class="form-grid">
+                    <div class="field">
+                        <h:outputLabel for="nazev" value="Název"/>
+                        <h:inputText id="nazev" value="#{knihaBean.vybrany.nazev}"
+                                     required="true" requiredMessage="Zadejte název."/>
+                        <h:message for="nazev" styleClass="field-error"/>
+                    </div>
+                    <div class="field">
+                        <!-- COMBOBOX: vazba Kniha -> Autor se nastavuje výběrem objektu,
+                             ne zadáním ID. Převod Autor <-> ID dělá AutorConverter
+                             (najde se automaticky podle typu vlastnosti autor). -->
+                        <h:outputLabel for="autor" value="Autor"/>
+                        <h:selectOneMenu id="autor" value="#{knihaBean.vybrany.autor}">
+                            <f:selectItem itemLabel="-- bez autora --" noSelectionOption="true"/>
+                            <f:selectItems value="#{knihaBean.autori}" var="a"
+                                           itemLabel="#{a}" itemValue="#{a}"/>
+                        </h:selectOneMenu>
+                        <h:message for="autor" styleClass="field-error"/>
+                    </div>
+                    <div class="field">
+                        <h:outputLabel for="rok" value="Rok vydání"/>
+                        <h:inputText id="rok" value="#{knihaBean.vybrany.rokVydani}"
+                                     converterMessage="Rok musí být číslo."/>
+                        <h:message for="rok" styleClass="field-error"/>
+                    </div>
+                    <div class="field">
+                        <h:outputLabel for="isbn" value="ISBN"/>
+                        <h:inputText id="isbn" value="#{knihaBean.vybrany.isbn}"/>
+                        <h:message for="isbn" styleClass="field-error"/>
+                    </div>
+                    <div class="field">
+                        <h:outputLabel for="strany" value="Počet stran"/>
+                        <h:inputText id="strany" value="#{knihaBean.vybrany.pocetStran}"
+                                     converterMessage="Počet stran musí být číslo."/>
+                        <h:message for="strany" styleClass="field-error"/>
+                    </div>
+                </div>
+                <div class="actions">
+                    <h:commandButton value="Uložit" action="#{knihaBean.ulozit}" styleClass="btn btn-primary"/>
+                    <h:button value="Zrušit" outcome="/admin/knihy" styleClass="btn btn-secondary"/>
+                </div>
+            </h:form>
+        </section>
+    </ui:define>
+</ui:composition>

@@ -1,0 +1,14 @@
+<!-- Menu neveřejné části. Vkládá se do každé stránky v /admin přes
+     <ui:include src="/WEB-INF/templates/admin-menu.xhtml"/> -->
+<ui:composition xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets">
+    <nav class="subnav">
+        <h:link outcome="/admin/index" value="Přehled"/>
+        <h:link outcome="/admin/vypujcky" value="Výpůjčky"/>
+        <h:link outcome="/admin/knihy" value="Knihy"/>
+        <h:link outcome="/admin/casopisy" value="Časopisy"/>
+        <h:link outcome="/admin/exemplare" value="Exempláře"/>
+        <h:link outcome="/admin/autori" value="Autoři"/>
+        <h:link outcome="/admin/ctenari" value="Čtenáři"/>
+    </nav>
+</ui:composition>

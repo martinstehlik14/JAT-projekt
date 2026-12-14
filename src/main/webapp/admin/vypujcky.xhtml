@@ -1,0 +1,106 @@
+<!-- Výpůjčky: formulář "půjčit" se dvěma ComboBoxy + tabulka nevrácených výpůjček. -->
+<ui:composition template="/WEB-INF/templates/layout.xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets">
+
+    <ui:define name="title">Výpůjčky</ui:define>
+
+    <ui:define name="content">
+        <ui:include src="/WEB-INF/templates/admin-menu.xhtml"/>
+
+        <section class="card">
+            <h1>Nová výpůjčka</h1>
+            <h:form id="pujcit" styleClass="form">
+                <div class="form-grid">
+                    <div class="field">
+
+                        <h:outputLabel for="ctenar" value="Čtenář"/>
+                        <h:selectOneMenu id="ctenar" value="#{vypujckaBean.ctenar}"
+                                         required="true" requiredMessage="Vyberte čtenáře.">
+                            <f:selectItem itemLabel="-- vyberte čtenáře --" noSelectionOption="true"/>
+                            <f:selectItems value="#{vypujckaBean.ctenari}" var="c"
+                                           itemLabel="#{c}" itemValue="#{c}"/>
+                        </h:selectOneMenu>
+                        <h:message for="ctenar" styleClass="field-error"/>
+                    </div>
+                    <div class="field">
+                        <!-- jen volné exempláře -->
+                        <h:outputLabel for="exemplar" value="Exemplář"/>
+                        <h:selectOneMenu id="exemplar" value="#{vypujckaBean.exemplar}"
+                                         required="true" requiredMessage="Vyberte exemplář.">
+                            <f:selectItem itemLabel="-- vyberte exemplář --" noSelectionOption="true"/>
+                            <f:selectItems value="#{vypujckaBean.dostupneExemplare}" var="e"
+                                           itemLabel="#{e}" itemValue="#{e}"/>
+                        </h:selectOneMenu>
+                        <h:message for="exemplar" styleClass="field-error"/>
+                    </div>
+                </div>
+                <div class="actions">
+                    <h:commandButton value="Půjčit" action="#{vypujckaBean.vypujcit}" styleClass="btn btn-primary"/>
+                </div>
+            </h:form>
+        </section>
+
+        <section class="card">
+            <h2>Nevrácené výpůjčky</h2>
+            <h:form id="aktivni">
+                <h:dataTable value="#{vypujckaBean.aktivni}" var="v" styleClass="table"
+                             rendered="#{not empty vypujckaBean.aktivni}">
+                    <h:column>
+                        <f:facet name="header">Čtenář</f:facet>
+                        #{v.ctenar}
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">Exemplář</f:facet>
+                        #{v.exemplar}
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">Půjčeno</f:facet>
+                        <h:outputText value="#{v.datumVypujceni}">
+                            <f:convertDateTime type="localDate" pattern="d. M. yyyy"/>
+                        </h:outputText>
+                    </h:column>
+                    <h:column>
+                        <div class="akce">
+                            <h:commandButton value="Vrátit" action="#{vypujckaBean.vratit(v)}"
+                                             styleClass="btn btn-small btn-secondary"/>
+                        </div>
+                    </h:column>
+                </h:dataTable>
+                <h:outputText value="Všechny exempláře jsou vrácené." styleClass="empty"
+                              rendered="#{empty vypujckaBean.aktivni}"/>
+            </h:form>
+        </section>
+
+        <section class="card">
+            <h2>Historie výpůjček</h2>
+
+            <h:dataTable value="#{vypujckaBean.historie}" var="v" styleClass="table"
+                         rendered="#{not empty vypujckaBean.historie}">
+                <h:column>
+                    <f:facet name="header">Čtenář</f:facet>
+                    #{v.ctenar}
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Exemplář</f:facet>
+                    #{v.exemplar}
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Půjčeno</f:facet>
+                    <h:outputText value="#{v.datumVypujceni}">
+                        <f:convertDateTime type="localDate" pattern="d. M. yyyy"/>
+                    </h:outputText>
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Vráceno</f:facet>
+                    <h:outputText value="#{v.datumVraceni}">
+                        <f:convertDateTime type="localDate" pattern="d. M. yyyy"/>
+                    </h:outputText>
+                </h:column>
+            </h:dataTable>
+            <h:outputText value="Zatím nebyla vrácena žádná výpůjčka." styleClass="empty"
+                          rendered="#{empty vypujckaBean.historie}"/>
+        </section>
+    </ui:define>
+</ui:composition>
